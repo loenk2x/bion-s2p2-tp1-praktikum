@@ -79,9 +79,9 @@ Rujukan detail: `docs/technical-design.md`.
 - [ ] Lengkapi `README.md`: langkah menjalankan backend, seed, frontend.
 
 ## Fase 9 — Finalisasi distribusi (akhir proyek)
-- [ ] **TODO: dump data.** Setelah semua data final, buat/perbarui arsip cadangan: `docker compose exec -T mongo mongodump --archive --gzip --db nineteen_shop > mongo-dump.archive`.
-- [ ] Pastikan `mongo-dump.archive` ikut dalam paket distribusi (tidak di-ignore). `mongo-data/` **tetap di-ignore** (lihat Fase 3 — keputusan direvisi dari rencana awal).
-- [ ] Uji dari nol: di mesin bersih (clone repo, `mongo-data/` tidak ada), `docker compose up --build` → database kosong sampai `mongorestore` atau `seed.js` dijalankan; verifikasi langkah restore dari `mongo-dump.archive` benar-benar bekerja (lihat README).
+- [x] Dump data final: `docker compose exec -T mongo mongodump --archive --gzip --db nineteen_shop > mongo-dump.archive` (10 dokumen, 4KB).
+- [x] Pastikan `mongo-dump.archive` ikut dalam paket distribusi (tidak di-ignore). `mongo-data/` **tetap di-ignore** (lihat Fase 3 — keputusan direvisi dari rencana awal).
+- [x] Uji dari nol: `docker compose down` + hapus `mongo-data/` lokal + `docker compose up --build` (mongo + backend + **frontend**, image produksi via `serve` — belum pernah diuji sebelumnya) → database kosong terverifikasi (`GET /api/products` → `[]`) → `mongorestore` dari `mongo-dump.archive` → 10 produk kembali, terverifikasi lewat API dan screenshot tiap halaman terhadap stack Docker penuh ini.
 
 ## Perintah menjalankan (target akhir)
 
