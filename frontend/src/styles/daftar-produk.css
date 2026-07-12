@@ -12,3 +12,14 @@
   background: var(--color-bg);
   font-size: 14px;
 }
+
+@media (max-width: 480px) {
+  .filters {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .filters select {
+    width: 100%;
+  }
+}

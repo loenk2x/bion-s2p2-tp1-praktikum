@@ -117,12 +117,12 @@ function Admin() {
             <tbody>
               {products.map((product) => (
                 <tr key={product.slug}>
-                  <td>{product.name}</td>
-                  <td>{product.brand}</td>
-                  <td>{product.category}</td>
-                  <td>{formatRupiah(product.basePrice)}</td>
-                  <td>{product.isFeatured ? 'Ya' : '-'}</td>
-                  <td className="admin-table__actions">
+                  <td data-label="Nama">{product.name}</td>
+                  <td data-label="Brand">{product.brand}</td>
+                  <td data-label="Kategori">{product.category}</td>
+                  <td data-label="Harga">{formatRupiah(product.basePrice)}</td>
+                  <td data-label="Unggulan">{product.isFeatured ? 'Ya' : '-'}</td>
+                  <td className="admin-table__actions" data-label="Aksi">
                     <button
                       type="button"
                       className="btn btn-secondary"
