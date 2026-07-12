@@ -1,0 +1,18 @@
+.category-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.category-shortcuts__item {
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.category-shortcuts__item:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent-dark);
+}

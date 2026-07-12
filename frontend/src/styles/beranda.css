@@ -1,0 +1,26 @@
+.hero {
+  background: linear-gradient(135deg, #16171a, #2a2b30);
+  color: #fff;
+}
+
+.hero__inner {
+  padding: 72px 20px;
+}
+
+.hero__title {
+  font-size: 36px;
+  margin: 0 0 12px;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
+.hero__subtitle {
+  font-size: 16px;
+  color: #cfd0d4;
+  max-width: 50ch;
+  margin: 0;
+}
+
+.section-title {
+  margin-top: 32px;
+}
