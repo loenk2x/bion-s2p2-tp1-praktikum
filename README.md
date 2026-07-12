@@ -59,8 +59,23 @@ docker compose exec backend node seed.js
 ```
 cd backend
 npm install
-node seed.js        # isi database dengan produk contoh
-npm run dev         # jalan di http://localhost:5000
+cp .env.example .env
+npm run dev          # jalan di http://localhost:5000
+```
+
+### Mengisi Data Awal
+
+Dari folder root proyek (bukan `backend/`):
+
+```
+mongorestore --archive=mongo-dump.archive --gzip --drop
+```
+
+Atau isi dengan data contoh baru:
+
+```
+cd backend
+node seed.js
 ```
 
 ### Frontend
