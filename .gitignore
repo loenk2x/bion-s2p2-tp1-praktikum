@@ -1,0 +1,11 @@
+# local tooling
+.claude/settings.local.json
+
+# dependencies
+node_modules/
+
+# env
+.env
+
+# logs
+npm-debug.log*

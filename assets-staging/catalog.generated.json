@@ -1,0 +1,252 @@
+{
+  "TAKASHI RUN 1.5": {
+    "cat": "Road",
+    "price": 339950,
+    "feat": false,
+    "colors": [
+      {
+        "name": "HITAM PUTIH HJAU",
+        "images": [
+          "/assets/products/takashi-run-1-5/hitam-putih-hjau-1.png",
+          "/assets/products/takashi-run-1-5/hitam-putih-hjau-2.png",
+          "/assets/products/takashi-run-1-5/hitam-putih-hjau-3.png",
+          "/assets/products/takashi-run-1-5/hitam-putih-hjau-4.png"
+        ]
+      },
+      {
+        "name": "PUTIH/HITAM",
+        "images": [
+          "/assets/products/takashi-run-1-5/putih-hitam-1.png",
+          "/assets/products/takashi-run-1-5/putih-hitam-2.png",
+          "/assets/products/takashi-run-1-5/putih-hitam-3.png",
+          "/assets/products/takashi-run-1-5/putih-hitam-4.png"
+        ]
+      }
+    ]
+  },
+  "GEIST EKIDEN TRAIL": {
+    "cat": "Trail",
+    "price": 384930,
+    "feat": true,
+    "colors": [
+      {
+        "name": "HIJAU/PUTIH GADING",
+        "images": [
+          "/assets/products/geist-ekiden-trail/hijau-putih-gading-1.png",
+          "/assets/products/geist-ekiden-trail/hijau-putih-gading-2.png",
+          "/assets/products/geist-ekiden-trail/hijau-putih-gading-3.png",
+          "/assets/products/geist-ekiden-trail/hijau-putih-gading-4.png"
+        ]
+      },
+      {
+        "name": "HITAM/HIJAU TUA/HIJAU LIME",
+        "images": [
+          "/assets/products/geist-ekiden-trail/hitam-hijau-tua-hijau-lime-1.png",
+          "/assets/products/geist-ekiden-trail/hitam-hijau-tua-hijau-lime-2.png",
+          "/assets/products/geist-ekiden-trail/hitam-hijau-tua-hijau-lime-3.png",
+          "/assets/products/geist-ekiden-trail/hitam-hijau-tua-hijau-lime-4.png"
+        ]
+      }
+    ]
+  },
+  "HAZE STRIKE PRIME 1.0": {
+    "cat": "Road",
+    "price": 405930,
+    "feat": false,
+    "colors": [
+      {
+        "name": "PUTIH/BIRU/MINT",
+        "images": [
+          "/assets/products/haze-strike-prime-1-0/putih-biru-mint-1.png",
+          "/assets/products/haze-strike-prime-1-0/putih-biru-mint-2.png",
+          "/assets/products/haze-strike-prime-1-0/putih-biru-mint-3.png",
+          "/assets/products/haze-strike-prime-1-0/putih-biru-mint-4.png"
+        ]
+      },
+      {
+        "name": "HITAM/HIJAU/LIME",
+        "images": [
+          "/assets/products/haze-strike-prime-1-0/hitam-hijau-lime-1.png",
+          "/assets/products/haze-strike-prime-1-0/hitam-hijau-lime-2.png",
+          "/assets/products/haze-strike-prime-1-0/hitam-hijau-lime-3.png",
+          "/assets/products/haze-strike-prime-1-0/hitam-hijau-lime-4.png"
+        ]
+      }
+    ]
+  },
+  "YUZA SPEEDGOTH": {
+    "cat": "Trail",
+    "price": 434925,
+    "feat": false,
+    "colors": [
+      {
+        "name": "MERAH/CREAM/TEAL",
+        "images": [
+          "/assets/products/yuza-speedgoth/merah-cream-teal-1.png",
+          "/assets/products/yuza-speedgoth/merah-cream-teal-2.png",
+          "/assets/products/yuza-speedgoth/merah-cream-teal-3.png",
+          "/assets/products/yuza-speedgoth/merah-cream-teal-4.png"
+        ]
+      },
+      {
+        "name": "HITAM/TOSCA/BIRU NAVY",
+        "images": [
+          "/assets/products/yuza-speedgoth/hitam-tosca-biru-navy-1.jpg",
+          "/assets/products/yuza-speedgoth/hitam-tosca-biru-navy-2.jpg",
+          "/assets/products/yuza-speedgoth/hitam-tosca-biru-navy-3.jpg",
+          "/assets/products/yuza-speedgoth/hitam-tosca-biru-navy-4.jpg"
+        ]
+      }
+    ]
+  },
+  "KANZAKI 1.0": {
+    "cat": "Road",
+    "price": 459118,
+    "feat": false,
+    "colors": [
+      {
+        "name": "WHITE/BLUE/LIME GREEN",
+        "images": [
+          "/assets/products/kanzaki-1-0/white-blue-lime-green-1.jpg",
+          "/assets/products/kanzaki-1-0/white-blue-lime-green-2.jpg",
+          "/assets/products/kanzaki-1-0/white-blue-lime-green-3.jpg",
+          "/assets/products/kanzaki-1-0/white-blue-lime-green-4.jpg"
+        ]
+      },
+      {
+        "name": "TRIPLE BLACK/BIRU/UNGU",
+        "images": [
+          "/assets/products/kanzaki-1-0/triple-black-biru-ungu-1.png",
+          "/assets/products/kanzaki-1-0/triple-black-biru-ungu-2.png",
+          "/assets/products/kanzaki-1-0/triple-black-biru-ungu-3.png",
+          "/assets/products/kanzaki-1-0/triple-black-biru-ungu-4.png"
+        ]
+      }
+    ]
+  },
+  "HAZE AEGIS": {
+    "cat": "Road",
+    "price": 479900,
+    "feat": true,
+    "colors": [
+      {
+        "name": "HITAM/BIRU/TOSCA",
+        "images": [
+          "/assets/products/haze-aegis/hitam-biru-tosca-1.jpg",
+          "/assets/products/haze-aegis/hitam-biru-tosca-2.jpg",
+          "/assets/products/haze-aegis/hitam-biru-tosca-3.jpg",
+          "/assets/products/haze-aegis/hitam-biru-tosca-4.jpg"
+        ]
+      },
+      {
+        "name": "HIJAU LIME/TOSCA/PUTIH-GADING",
+        "images": [
+          "/assets/products/haze-aegis/hijau-lime-tosca-putih-gading-1.jpg",
+          "/assets/products/haze-aegis/hijau-lime-tosca-putih-gading-2.jpg",
+          "/assets/products/haze-aegis/hijau-lime-tosca-putih-gading-3.jpg",
+          "/assets/products/haze-aegis/hijau-lime-tosca-putih-gading-4.jpg"
+        ]
+      }
+    ]
+  },
+  "FUUTO REVENGE": {
+    "cat": "Racing",
+    "price": 549900,
+    "feat": false,
+    "colors": [
+      {
+        "name": "PUTIH GADING/ORANGE/HIJAU",
+        "images": [
+          "/assets/products/fuuto-revenge/putih-gading-orange-hijau-1.jpg",
+          "/assets/products/fuuto-revenge/putih-gading-orange-hijau-2.jpg",
+          "/assets/products/fuuto-revenge/putih-gading-orange-hijau-3.jpg",
+          "/assets/products/fuuto-revenge/putih-gading-orange-hijau-4.jpg"
+        ]
+      },
+      {
+        "name": "WOS LYLAC/BIRU MUDA",
+        "images": [
+          "/assets/products/fuuto-revenge/wos-lylac-biru-muda-1.png",
+          "/assets/products/fuuto-revenge/wos-lylac-biru-muda-2.png",
+          "/assets/products/fuuto-revenge/wos-lylac-biru-muda-3.png",
+          "/assets/products/fuuto-revenge/wos-lylac-biru-muda-4.png"
+        ]
+      }
+    ]
+  },
+  "YUZA TERA MILE": {
+    "cat": "Road",
+    "price": 679900,
+    "feat": true,
+    "colors": [
+      {
+        "name": "NAVY/PUTIH-GADING/LIME",
+        "images": [
+          "/assets/products/yuza-tera-mile/navy-putih-gading-lime-1.png",
+          "/assets/products/yuza-tera-mile/navy-putih-gading-lime-2.png",
+          "/assets/products/yuza-tera-mile/navy-putih-gading-lime-3.png",
+          "/assets/products/yuza-tera-mile/navy-putih-gading-lime-4.png"
+        ]
+      },
+      {
+        "name": "HITAM/ABU-ABU",
+        "images": [
+          "/assets/products/yuza-tera-mile/hitam-abu-abu-1.png",
+          "/assets/products/yuza-tera-mile/hitam-abu-abu-2.png",
+          "/assets/products/yuza-tera-mile/hitam-abu-abu-3.png",
+          "/assets/products/yuza-tera-mile/hitam-abu-abu-4.png"
+        ]
+      }
+    ]
+  },
+  "AURORUN STRIDE": {
+    "cat": "Road",
+    "price": 729900,
+    "feat": true,
+    "colors": [
+      {
+        "name": "HITAM/BIRU/NAVY",
+        "images": [
+          "/assets/products/aurorun-stride/hitam-biru-navy-1.png",
+          "/assets/products/aurorun-stride/hitam-biru-navy-2.png",
+          "/assets/products/aurorun-stride/hitam-biru-navy-3.png",
+          "/assets/products/aurorun-stride/hitam-biru-navy-4.png"
+        ]
+      },
+      {
+        "name": "MINT/HIJAU TOSCA/PUTIH",
+        "images": [
+          "/assets/products/aurorun-stride/mint-hijau-tosca-putih-1.png",
+          "/assets/products/aurorun-stride/mint-hijau-tosca-putih-2.png",
+          "/assets/products/aurorun-stride/mint-hijau-tosca-putih-3.png",
+          "/assets/products/aurorun-stride/mint-hijau-tosca-putih-4.png"
+        ]
+      }
+    ]
+  },
+  "HAZE TEMPO 2.0": {
+    "cat": "Racing",
+    "price": 799900,
+    "feat": false,
+    "colors": [
+      {
+        "name": "HITAM/ABU/UNGU",
+        "images": [
+          "/assets/products/haze-tempo-2-0/hitam-abu-ungu-1.jpg",
+          "/assets/products/haze-tempo-2-0/hitam-abu-ungu-2.jpg",
+          "/assets/products/haze-tempo-2-0/hitam-abu-ungu-3.jpg",
+          "/assets/products/haze-tempo-2-0/hitam-abu-ungu-4.jpg"
+        ]
+      },
+      {
+        "name": "SE JOGMAR BIRU/PUTIH/PINK",
+        "images": [
+          "/assets/products/haze-tempo-2-0/se-jogmar-biru-putih-pink-1.jpg",
+          "/assets/products/haze-tempo-2-0/se-jogmar-biru-putih-pink-2.jpg",
+          "/assets/products/haze-tempo-2-0/se-jogmar-biru-putih-pink-3.jpg",
+          "/assets/products/haze-tempo-2-0/se-jogmar-biru-putih-pink-4.jpg"
+        ]
+      }
+    ]
+  }
+}
