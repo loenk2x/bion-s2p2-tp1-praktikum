@@ -81,3 +81,17 @@
 .state-message.error {
   color: #c22;
 }
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .page {
+    padding: 24px 0 48px;
+  }
+
+  .page-title {
+    font-size: 20px;
+  }
+}

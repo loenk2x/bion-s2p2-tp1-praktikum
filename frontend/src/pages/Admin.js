@@ -102,45 +102,47 @@ function Admin() {
         <p className="state-message">Belum ada produk. Tambahkan produk pertama.</p>
       )}
       {status === 'ready' && products.length > 0 && (
-        <table className="admin-table">
-          <thead>
-            <tr>
-              <th>Nama</th>
-              <th>Brand</th>
-              <th>Kategori</th>
-              <th>Harga</th>
-              <th>Unggulan</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {products.map((product) => (
-              <tr key={product.slug}>
-                <td>{product.name}</td>
-                <td>{product.brand}</td>
-                <td>{product.category}</td>
-                <td>{formatRupiah(product.basePrice)}</td>
-                <td>{product.isFeatured ? 'Ya' : '-'}</td>
-                <td className="admin-table__actions">
-                  <button
-                    type="button"
-                    className="btn btn-secondary"
-                    onClick={() => openEdit(product)}
-                  >
-                    Ubah
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-danger"
-                    onClick={() => handleDelete(product)}
-                  >
-                    Hapus
-                  </button>
-                </td>
+        <div className="admin-table-scroll">
+          <table className="admin-table">
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Brand</th>
+                <th>Kategori</th>
+                <th>Harga</th>
+                <th>Unggulan</th>
+                <th></th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {products.map((product) => (
+                <tr key={product.slug}>
+                  <td>{product.name}</td>
+                  <td>{product.brand}</td>
+                  <td>{product.category}</td>
+                  <td>{formatRupiah(product.basePrice)}</td>
+                  <td>{product.isFeatured ? 'Ya' : '-'}</td>
+                  <td className="admin-table__actions">
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      onClick={() => openEdit(product)}
+                    >
+                      Ubah
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-danger"
+                      onClick={() => handleDelete(product)}
+                    >
+                      Hapus
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

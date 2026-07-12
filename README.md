@@ -11,10 +11,10 @@ Beranda, Daftar Produk, Detail Produk, dan halaman Admin untuk mengelola produk.
 
 ## Fitur
 
-- Beranda dengan banner, shortcut kategori, dan produk unggulan.
-- Daftar produk dengan filter kategori & brand serta urut berdasarkan harga.
-- Detail produk dengan pilihan warna dan ukuran beserta stok.
-- Halaman admin untuk menambah, mengubah, dan menghapus produk.
+- Beranda dengan banner, shortcut kategori, dan produk unggulan. (`/`)
+- Daftar produk dengan filter kategori & brand serta urut berdasarkan harga. (`/produk`)
+- Detail produk dengan pilihan warna dan ukuran beserta stok. (`/produk/:slug`)
+- Halaman admin untuk menambah, mengubah, dan menghapus produk. (`/admin`, tanpa login)
 
 ## Struktur Folder
 
@@ -106,3 +106,18 @@ npm start           # jalan di http://localhost:3000
 ```
 
 Buka `http://localhost:3000` di browser. Halaman admin ada di `/admin`.
+
+## Pengujian
+
+```
+# backend — Jest + Supertest + mongodb-memory-server (tidak perlu MongoDB lokal)
+cd backend
+npm test
+
+# frontend — Jest + React Testing Library (bawaan Create React App)
+cd frontend
+npm test          # mode watch interaktif
+CI=true npm test  # sekali jalan, untuk CI
+```
+
+Detail proses & gate per fase ada di `docs/plan.md` bagian "Proses Pengujian".

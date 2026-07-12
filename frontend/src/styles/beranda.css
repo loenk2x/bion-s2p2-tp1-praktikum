@@ -24,3 +24,17 @@
 .section-title {
   margin-top: 32px;
 }
+
+@media (max-width: 480px) {
+  .hero__inner {
+    padding: 48px 16px;
+  }
+
+  .hero__title {
+    font-size: 26px;
+  }
+
+  .hero__subtitle {
+    font-size: 14px;
+  }
+}

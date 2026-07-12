@@ -6,8 +6,13 @@
   margin-bottom: 24px;
 }
 
+.admin-table-scroll {
+  overflow-x: auto;
+}
+
 .admin-table {
   width: 100%;
+  min-width: 640px;
   border-collapse: collapse;
 }
 
