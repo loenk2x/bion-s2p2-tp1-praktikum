@@ -1,0 +1,13 @@
+.footer {
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding: 24px 20px;
+  margin-top: auto;
+}
+
+.footer p {
+  max-width: 1120px;
+  margin: 0 auto;
+  font-size: 13px;
+  color: var(--color-muted);
+}
