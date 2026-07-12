@@ -21,28 +21,28 @@ Rujukan detail: `docs/technical-design.md`.
   Fase 2; komponen React dapat test di Fase 5-7).
 
 ## Fase 0 — Aset gambar (dari 910.id) [disupervisi]
-- [ ] Telusuri 910.id, susun daftar ~10 produk pilihan + gambar produk & banner; **tunjukkan daftar ke user untuk disupervisi** sebelum mengunduh.
-- [ ] Unduh gambar terpilih ke folder staging `assets-staging/{logo,products,banner}/` (frontend belum di-scaffold).
-- [ ] Buat/ubah logo menjadi "919 Nineteen".
-- [ ] Catat path tiap gambar untuk dipakai nanti di `seed.js` (target akhir `/assets/products/...`).
-- [ ] Setelah frontend di-scaffold (Fase 1), pindahkan `assets-staging/` → `frontend/public/assets/`.
+- [x] Telusuri 910.id, susun daftar ~10 produk pilihan + gambar produk & banner; **tunjukkan daftar ke user untuk disupervisi** sebelum mengunduh.
+- [x] Unduh gambar terpilih ke folder staging `assets-staging/{logo,products}/` (frontend belum di-scaffold). **Banner dilewati** atas keputusan user (bisa ditambahkan belakangan bila diperlukan).
+- [x] Buat/ubah logo menjadi "919 Nineteen".
+- [x] Catat path tiap gambar untuk dipakai nanti di `seed.js` (target akhir `/assets/products/...`) — tersimpan di `assets-staging/catalog.generated.json`.
+- [x] Setelah frontend di-scaffold (Fase 1), pindahkan `assets-staging/` → `frontend/public/assets/`.
 
 ## Fase 1 — Struktur & tooling
-- [ ] Buat folder `/frontend` dan `/backend`.
-- [ ] `backend`: `npm init`, install `express mongoose cors dotenv`, dev `nodemon`.
-- [ ] `frontend`: scaffold Create React App (`npx create-react-app frontend`), install `react-router-dom axios`.
-- [ ] Pindahkan `assets-staging/` (Fase 0) → `frontend/public/assets/`.
-- [ ] `.gitignore` (node_modules, .env) + `README.md` singkat (cara menjalankan). Catatan: **jangan** ignore `mongo-data/` — folder ini sengaja didistribusikan.
-- [ ] `backend/Dockerfile`, `frontend/Dockerfile`, dan `docker-compose.yml` (mongo + backend + frontend). Mongo pakai bind-mount `./mongo-data:/data/db`.
+- [x] Buat folder `/frontend` dan `/backend`.
+- [x] `backend`: `npm init`, install `express mongoose cors dotenv`, dev `nodemon`.
+- [x] `frontend`: scaffold Create React App (`npx create-react-app frontend`), install `react-router-dom axios`.
+- [x] Pindahkan `assets-staging/` (Fase 0) → `frontend/public/assets/`.
+- [x] `.gitignore` (node_modules, .env) + `README.md` singkat (cara menjalankan). Catatan: **jangan** ignore `mongo-data/` — folder ini sengaja didistribusikan.
+- [x] `backend/Dockerfile`, `frontend/Dockerfile`, dan `docker-compose.yml` (mongo + backend + frontend). Mongo pakai bind-mount `./mongo-data:/data/db`.
 
 ## Fase 2 — Backend API
-- [ ] `db.js` → `connectDB()`.
-- [ ] `utils/slug.js` → `generateSlug(name)` (slugify + token acak; unik & immutable).
-- [ ] `models/Product.js` → schema bersarang (colors → sizes) + `slug` (unique) + `isFeatured`.
-- [ ] `controllers/productController.js` → 6 fungsi (getProducts, getProductBySlug, createProduct, updateProduct, deleteProduct, getMeta) + validasi; slug dihitung saat create, tidak diubah saat update.
-- [ ] `routes/products.js` → 6 route (`:slug` untuk detail/update/delete).
-- [ ] `server.js` → express + cors + json + mount route + connectDB + listen.
-- [ ] Uji manual tiap endpoint (curl/Thunder Client): CRUD + filter + featured + meta.
+- [x] `db.js` → `connectDB()`.
+- [x] `utils/slug.js` → `generateSlug(name)` (slugify + token acak; unik & immutable).
+- [x] `models/Product.js` → schema bersarang (colors → sizes) + `slug` (unique) + `isFeatured`.
+- [x] `controllers/productController.js` → 6 fungsi (getProducts, getProductBySlug, createProduct, updateProduct, deleteProduct, getMeta) + validasi; slug dihitung saat create, tidak diubah saat update.
+- [x] `routes/products.js` → 6 route (`:slug` untuk detail/update/delete).
+- [x] `server.js` → express + cors + json + mount route + connectDB + listen.
+- [x] Jest/Supertest integration test tiap endpoint (`backend/tests/products.test.js`) + uji manual via `docker compose` + curl: CRUD + filter + featured + meta + 404.
 
 ## Fase 3 — Seed data
 - [ ] `seed.js` → 10 produk dari `assets-staging/catalog.generated.json` (kategori Road/Trail/Racing; brand diturunkan dari kata pertama nama produk), tiap produk punya warna+ukuran+stok dan path gambar dari Fase 0; `isFeatured` sudah ditandai di data (`feat: true`).
