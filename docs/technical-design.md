@@ -230,6 +230,20 @@ Halaman:
 - Ambil gambar produk & banner dari 910.id untuk keperluan demo kelas (audiens kecil & terbatas).
 - Logo diganti menjadi "919 Nineteen".
 - Gambar disimpan di `frontend/public/assets/...` dan dirujuk via path relatif; path itulah yang disimpan di field `images` produk (dipakai di `seed.js`).
+- **Ukuran responsif.** Sumber asli (910.id) berupa PNG/JPG 2000×2000 (~825KB
+  rata-rata, total 65MB untuk 80 foto) — jauh lebih besar dari ukuran
+  tampil sebenarnya (~345px di grid produk, ~520px di galeri detail).
+  Diproses jadi 3 tingkat resolusi WebP per foto: `-480.webp`, `-800.webp`,
+  `-1200.webp` (mis. `hitam-biru-navy-1-1200.webp`). Field `images` di
+  `catalog.json`/DB menyimpan path tingkat **1200w** (kanonis/fallback);
+  frontend (`utils/responsiveImage.js`) menurunkan `srcSet` dua tingkat
+  lain lewat konvensi penamaan tanpa perlu skema tambahan di DB. Total
+  ketiga tingkat gabungan ≈ 8.5MB (turun 87% dari sumber), dan karena
+  browser hanya mengunduh satu tingkat yang sesuai lewat `srcSet`, beban
+  nyata per halaman jauh lebih kecil lagi (mis. Beranda: ~49KB untuk 4
+  foto produk). Foto asli 2000×2000 diarsipkan di `assets-staging/products/`
+  (tidak ikut ke `frontend/public/`) sebagai master bila perlu generate
+  ulang tingkat resolusi lain nanti.
 
 ## 8. Katalog Contoh (~10 produk)
 

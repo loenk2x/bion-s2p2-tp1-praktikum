@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { fetchProduct } from '../api/products';
 import { formatRupiah } from '../utils/format';
+import { buildSrcSet, getSmallestTier } from '../utils/responsiveImage';
 import ColorPicker from '../components/ColorPicker';
 import SizePicker from '../components/SizePicker';
 import '../styles/detail-produk.css';
@@ -49,6 +50,7 @@ function DetailProduk() {
   const color = product.colors[colorIndex];
   const size = sizeIndex !== null ? color.sizes[sizeIndex] : null;
   const price = size ? size.priceOverride ?? product.basePrice : product.basePrice;
+  const mainImage = buildSrcSet(color.images[activeImage]);
 
   function handleColorChange(index) {
     setColorIndex(index);
@@ -60,7 +62,9 @@ function DetailProduk() {
     <div className="container page detail-produk">
       <div className="detail-produk__gallery">
         <img
-          src={color.images[activeImage]}
+          src={mainImage.src}
+          srcSet={mainImage.srcSet}
+          sizes="(max-width: 720px) 90vw, 520px"
           alt={`${product.name} - ${color.name}`}
           className="detail-produk__main-image"
         />
@@ -73,7 +77,11 @@ function DetailProduk() {
                 className={`detail-produk__thumb ${i === activeImage ? 'active' : ''}`}
                 onClick={() => setActiveImage(i)}
               >
-                <img src={img} alt={`${product.name} thumbnail ${i + 1}`} />
+                <img
+                  src={getSmallestTier(img)}
+                  loading="lazy"
+                  alt={`${product.name} thumbnail ${i + 1}`}
+                />
               </button>
             ))}
           </div>
