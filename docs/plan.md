@@ -7,6 +7,19 @@ Rujukan detail: `docs/technical-design.md`.
 - Node.js terpasang.
 - MongoDB berjalan lokal (`mongodb://localhost:27017/nineteen_shop`) atau URI Atlas.
 
+## Proses Pengujian
+- `backend`: Jest + Supertest + `mongodb-memory-server` (DB in-memory, tidak
+  butuh MongoDB lokal untuk tes). Jalankan: `cd backend && npm test`.
+- `frontend`: Jest + React Testing Library (bawaan Create React App).
+  Jalankan: `cd frontend && npm test` (tambahkan `CI=true` untuk mode
+  non-interaktif/sekali jalan).
+- **Gate tiap fase:** jalankan `npm test` di `backend` dan `frontend`
+  **sebelum** mulai mengerjakan fase (baseline harus hijau) dan **setelah**
+  fase selesai (regresi harus tetap hijau + tes baru untuk fitur fase
+  tersebut lulus). Tes baru ditambahkan seiring kode pada fase terkait
+  (mis. `slug.js` dan `productController.js` dapat unit/integration test di
+  Fase 2; komponen React dapat test di Fase 5-7).
+
 ## Fase 0 — Aset gambar (dari 910.id) [disupervisi]
 - [ ] Telusuri 910.id, susun daftar ~10 produk pilihan + gambar produk & banner; **tunjukkan daftar ke user untuk disupervisi** sebelum mengunduh.
 - [ ] Unduh gambar terpilih ke folder staging `assets-staging/{logo,products,banner}/` (frontend belum di-scaffold).

@@ -131,6 +131,7 @@ backend/
   utils/
     slug.js            # generateSlug(name)
   seed.js              # isi DB dengan produk contoh
+  tests/               # Jest + Supertest + mongodb-memory-server
   Dockerfile           # image backend (Node)
 ```
 
@@ -270,3 +271,16 @@ docker compose up --build
 Karena data sudah termuat dari `./mongo-data/`, **seed bersifat opsional**. Untuk mengulang/menyegarkan data contoh: `docker compose exec backend node seed.js`.
 
 Menjalankan tanpa Docker tetap didukung (lihat README): backend & frontend dijalankan manual, MongoDB lokal.
+
+## 10. Pengujian
+
+- **Backend** (`backend/tests/`) — Jest + Supertest, DB via `mongodb-memory-server`
+  (in-memory, tidak perlu MongoDB lokal/Atlas untuk menjalankan tes). Cakupan:
+  unit test util (mis. `generateSlug`), integration test controller/route via
+  Supertest terhadap DB in-memory. Jalankan: `cd backend && npm test`.
+- **Frontend** (`frontend/src/**/*.test.js`) — Jest + React Testing Library
+  (bawaan Create React App). Cakupan: render komponen kunci (`ProductCard`,
+  `ColorPicker`, `SizePicker`, dst.) dan util (`formatRupiah`). Jalankan:
+  `cd frontend && npm test` (`CI=true npm test` untuk sekali jalan).
+- **Gate per fase**: lihat `docs/plan.md` bagian "Proses Pengujian" — tes
+  dijalankan sebelum dan sesudah tiap fase implementasi.
