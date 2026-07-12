@@ -21,8 +21,8 @@ Beranda, Daftar Produk, Detail Produk, dan halaman Admin untuk mengelola produk.
 ```
 frontend/            Aplikasi React
 backend/             API Express + MongoDB
-mongo-data/          File data MongoDB (sudah berisi data awal)
-mongo-dump.archive   Cadangan data (mongodump) untuk dipulihkan bila perlu
+mongo-data/          File data MongoDB lokal (tidak ikut git, dibuat otomatis oleh Docker)
+mongo-dump.archive   Cadangan data (mongodump) — ini yang didistribusikan lewat git
 docker-compose.yml   Menjalankan mongo + backend + frontend
 ```
 
@@ -36,19 +36,22 @@ docker compose up --build
 
 Buka `http://localhost:3000`.
 
-> **Data awal sudah termasuk.** Folder `mongo-data/` dalam paket distribusi
-> sudah berisi produk contoh, jadi aplikasi langsung terisi tanpa langkah
-> tambahan. **Seed bersifat opsional.** Jalankan perintah berikut hanya bila
-> ingin mengatur ulang data ke kondisi awal:
+> **Database kosong di awal.** `mongo-data/` tidak ikut didistribusikan (file
+> WiredTiger mentah ~200MB untuk 10 produk, tidak pantas masuk git — lihat
+> `docs/technical-design.md` §9). Isi data dengan salah satu:
 >
 > ```
+> # opsi 1: pulihkan dari cadangan (cepat, data pasti sama persis)
+> docker compose exec -T mongo mongorestore --archive --gzip --drop < mongo-dump.archive
+>
+> # opsi 2: seed ulang dari katalog (menghasilkan stok/SKU acak baru)
 > docker compose exec backend node seed.js
 > ```
 
 ## Memulihkan Data dari mongodump
 
-Jika data tidak muncul (mis. folder `mongo-data/` bermasalah saat dipindah antar
-komputer), pulihkan dari arsip cadangan `mongo-dump.archive`:
+Untuk mengisi database (lihat opsi 1 di atas), atau bila `mongo-data/` lokal
+bermasalah, pulihkan dari arsip cadangan `mongo-dump.archive`:
 
 ```
 docker compose up -d mongo

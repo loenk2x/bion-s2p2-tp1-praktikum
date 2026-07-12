@@ -1,6 +1,11 @@
 # local tooling
 .claude/settings.local.json
 
+# local runtime data (see docs/technical-design.md §9 — distribution goes
+# through mongo-dump.archive instead, since raw WiredTiger files are ~200MB
+# even for a handful of seed documents)
+mongo-data/
+
 # dependencies
 node_modules/
 

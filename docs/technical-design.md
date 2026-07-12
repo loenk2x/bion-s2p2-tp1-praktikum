@@ -130,6 +130,8 @@ backend/
     products.js        # router: hubungkan path → controller
   utils/
     slug.js            # generateSlug(name)
+  data/
+    catalog.json       # katalog 10 produk (dari Fase 0), sumber seed.js
   seed.js              # isi DB dengan produk contoh
   tests/               # Jest + Supertest + mongodb-memory-server
   Dockerfile           # image backend (Node)
@@ -235,7 +237,9 @@ Kategori: **Road, Trail, Racing** (sub-kategori sepatu lari). Brand: **7 nama
 brand fiktif** — Takashi, Geist, Haze, Yuza, Kanzaki, Fuuto, Aurorun (Haze dan
 Yuza masing-masing punya beberapa model). Data final (nama, harga, kategori,
 warna, gambar) sudah disiapkan di Fase 0 dan tersimpan di
-`assets-staging/catalog.generated.json`; `brand` diturunkan dari kata pertama
+`backend/data/catalog.json` (dipindahkan dari `assets-staging/` karena seed
+berjalan di dalam image Docker backend, yang build context-nya tidak
+mencakup folder di luar `/backend`); `brand` diturunkan dari kata pertama
 tiap nama produk (mis. "Haze Aegis" → brand `Haze`, model `Aegis`), sisanya
 dipakai sebagai bagian nama produk saat mengisi `seed.js`.
 
@@ -243,16 +247,23 @@ dipakai sebagai bagian nama produk saat mengisi `seed.js`.
 
 `docker-compose.yml` di root menjalankan tiga service:
 
-- **mongo** — image resmi `mongo`, port `27017`. Data di-**bind-mount** ke folder di dalam repo: `./mongo-data:/data/db`. Dengan begitu file database ikut dalam file distribusi proyek (bukan named/anonymous volume yang tersimpan di storage Docker dan tidak ikut terdistribusi).
+- **mongo** — image resmi `mongo`, port `27017`. Data di-**bind-mount** ke folder di dalam repo: `./mongo-data:/data/db` (dipakai sebagai runtime state lokal, bukan bukan named/anonymous volume yang tersembunyi di storage Docker).
 - **backend** — build dari `backend/Dockerfile`, `MONGO_URI` menunjuk ke service `mongo`, port `5000`, `depends_on: mongo`.
 - **frontend** — build dari `frontend/Dockerfile` (build CRA lalu serve statis), port `3000`.
 
 Variabel lingkungan via `docker-compose.yml`:
 - backend: `MONGO_URI=mongodb://mongo:27017/nineteen_shop`, `PORT=5000`.
 
-Distribusi data (dua cara, saling melengkapi):
-1. **Bind-mount** `./mongo-data/` — berisi file data MongoDB mentah dan **disertakan** dalam distribusi, sehingga data awal langsung ada saat stack dijalankan. **Tidak** di-ignore git (berbeda dari `node_modules`). Cara paling cepat, tetapi file WiredTiger bisa rewel bila dipindah antar-OS/arsitektur.
-2. **`mongodump`** `./mongo-dump.archive` — arsip `mongodump` (gzip) sebagai cadangan yang **portabel antar-OS**. Dipulihkan dengan `mongorestore` (langkah di README). Dipakai bila bind-mount bermasalah, atau untuk memuat ulang data ke instance MongoDB mana pun.
+Distribusi data — **hanya lewat `mongodump`**, bind-mount tidak ikut git:
+- `./mongo-data/` — **di-ignore git**. File WiredTiger mentah ternyata
+  ~200MB bahkan untuk 10 dokumen seed (MongoDB pre-alokasi file journal),
+  jadi tidak pantas masuk repo, dan juga rewel bila dipindah antar-OS/arsitektur.
+  Folder ini dibuat otomatis oleh Docker saat `mongo` pertama kali jalan dan
+  murni jadi runtime state lokal developer.
+- **`mongodump`** `./mongo-dump.archive` (8KB, gzip) — **satu-satunya** artefak
+  data yang didistribusikan lewat git. Dipulihkan dengan `mongorestore`
+  (langkah di README) setelah `docker compose up`, atau jalankan `seed.js`
+  ulang untuk menghasilkan data segar (stok/SKU acak baru tiap kali).
 
 Membuat arsip dump (saat menyiapkan distribusi):
 ```
@@ -268,7 +279,9 @@ Menjalankan seluruh stack:
 ```
 docker compose up --build
 ```
-Karena data sudah termuat dari `./mongo-data/`, **seed bersifat opsional**. Untuk mengulang/menyegarkan data contoh: `docker compose exec backend node seed.js`.
+Database kosong di awal (`mongo-data/` tidak ikut git) — isi dengan
+`mongorestore` dari `mongo-dump.archive` atau `docker compose exec backend node seed.js`
+(langkah lengkap di README).
 
 Menjalankan tanpa Docker tetap didukung (lihat README): backend & frontend dijalankan manual, MongoDB lokal.
 
