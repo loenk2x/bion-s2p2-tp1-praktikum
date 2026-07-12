@@ -1,0 +1,127 @@
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 14px;
+}
+
+.admin-table th {
+  color: var(--color-muted);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.admin-table__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 720px;
+}
+
+.admin-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.admin-form input[type='text'],
+.admin-form input[type='number'],
+.admin-form textarea {
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.admin-form__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.admin-form__checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-form__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.variant-editor {
+  border-top: 1px solid var(--color-border);
+  padding-top: 16px;
+}
+
+.variant-editor__color {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.variant-editor__color-header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.variant-editor__color-header input {
+  flex: 1;
+}
+
+.variant-editor__sizes {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.variant-editor__sizes th {
+  text-align: left;
+  font-size: 11px;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  padding: 4px 6px;
+}
+
+.variant-editor__sizes td {
+  padding: 4px 6px;
+}
+
+.variant-editor__sizes input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font-size: 13px;
+}
