@@ -39,6 +39,19 @@
   border-bottom-color: var(--color-accent);
 }
 
+.navbar__logout {
+  background: none;
+  border: none;
+  padding: 6px 2px;
+  font: inherit;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.navbar__logout:hover {
+  color: var(--color-text);
+}
+
 @media (max-width: 480px) {
   .navbar {
     padding: 12px 16px;

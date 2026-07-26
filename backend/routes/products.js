@@ -7,13 +7,16 @@ const {
   deleteProduct,
   getMeta,
 } = require('../controllers/productController');
+const { requireAuth, requireAdmin } = require('../middleware/auth');
 
 const productsRouter = express.Router();
+// Baca tetap publik - etalase harus bisa dibuka pengunjung yang belum login.
 productsRouter.get('/', getProducts);
 productsRouter.get('/:slug', getProductBySlug);
-productsRouter.post('/', createProduct);
-productsRouter.put('/:slug', updateProduct);
-productsRouter.delete('/:slug', deleteProduct);
+// Tulis khusus admin.
+productsRouter.post('/', requireAuth, requireAdmin, createProduct);
+productsRouter.put('/:slug', requireAuth, requireAdmin, updateProduct);
+productsRouter.delete('/:slug', requireAuth, requireAdmin, deleteProduct);
 
 const metaRouter = express.Router();
 metaRouter.get('/', getMeta);

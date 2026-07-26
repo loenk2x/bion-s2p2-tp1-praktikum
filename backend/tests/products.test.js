@@ -3,12 +3,17 @@ const request = require('supertest');
 const { MongoMemoryServer } = require('mongodb-memory-server');
 const app = require('../server');
 const Product = require('../models/Product');
+const { adminAuthHeader, customerAuthHeader } = require('./auth-helper');
 
 let mongod;
+// Endpoint tulis produk khusus admin, jadi tiap request tulis di berkas ini
+// membawa token admin. Tanpa header ini hasilnya 401.
+let adminAuth;
 
 beforeAll(async () => {
   mongod = await MongoMemoryServer.create();
   await mongoose.connect(mongod.getUri());
+  adminAuth = await adminAuthHeader();
 });
 
 afterEach(async () => {
@@ -43,6 +48,7 @@ describe('POST /api/products', () => {
   test('creates a product and computes the slug server-side', async () => {
     const res = await request(app)
       .post('/api/products')
+      .set('Authorization', adminAuth)
       .send(validProductPayload({ slug: 'attacker-supplied-slug' }));
 
     expect(res.status).toBe(201);
@@ -53,6 +59,7 @@ describe('POST /api/products', () => {
   test('rejects a product missing required fields with 400', async () => {
     const res = await request(app)
       .post('/api/products')
+      .set('Authorization', adminAuth)
       .send({ name: 'Missing Fields' });
 
     expect(res.status).toBe(400);
@@ -62,6 +69,7 @@ describe('POST /api/products', () => {
   test('rejects a product with no colors with 400', async () => {
     const res = await request(app)
       .post('/api/products')
+      .set('Authorization', adminAuth)
       .send(validProductPayload({ colors: [] }));
 
     expect(res.status).toBe(400);
@@ -137,6 +145,7 @@ describe('PUT /api/products/:slug', () => {
 
     const res = await request(app)
       .put(`/api/products/${created.slug}`)
+      .set('Authorization', adminAuth)
       .send(validProductPayload({ name: 'Haze Aegis V2', basePrice: 500000, slug: 'hacked-slug' }));
 
     expect(res.status).toBe(200);
@@ -146,7 +155,10 @@ describe('PUT /api/products/:slug', () => {
   });
 
   test('returns 404 for an unknown slug', async () => {
-    const res = await request(app).put('/api/products/does-not-exist').send(validProductPayload());
+    const res = await request(app)
+      .put('/api/products/does-not-exist')
+      .set('Authorization', adminAuth)
+      .send(validProductPayload());
     expect(res.status).toBe(404);
   });
 });
@@ -155,7 +167,9 @@ describe('DELETE /api/products/:slug', () => {
   test('deletes an existing product and returns 204', async () => {
     const created = await Product.create({ ...validProductPayload(), slug: 'deleteme-111111' });
 
-    const res = await request(app).delete(`/api/products/${created.slug}`);
+    const res = await request(app)
+      .delete(`/api/products/${created.slug}`)
+      .set('Authorization', adminAuth);
     expect(res.status).toBe(204);
 
     const stillThere = await Product.findOne({ slug: created.slug });
@@ -163,8 +177,64 @@ describe('DELETE /api/products/:slug', () => {
   });
 
   test('returns 404 for an unknown slug', async () => {
-    const res = await request(app).delete('/api/products/does-not-exist');
+    const res = await request(app)
+      .delete('/api/products/does-not-exist')
+      .set('Authorization', adminAuth);
     expect(res.status).toBe(404);
+  });
+});
+
+describe('akses tulis produk', () => {
+  test('menolak create/update/delete tanpa token dengan 401', async () => {
+    const created = await Product.create({ ...validProductPayload(), slug: 'guard-111111' });
+
+    const post = await request(app).post('/api/products').send(validProductPayload());
+    const put = await request(app).put(`/api/products/${created.slug}`).send(validProductPayload());
+    const del = await request(app).delete(`/api/products/${created.slug}`);
+
+    expect([post.status, put.status, del.status]).toEqual([401, 401, 401]);
+  });
+
+  test('menolak token yang tidak valid dengan 401', async () => {
+    const res = await request(app)
+      .post('/api/products')
+      .set('Authorization', 'Bearer token-palsu')
+      .send(validProductPayload());
+
+    expect(res.status).toBe(401);
+  });
+
+  test('menolak user customer dengan 403', async () => {
+    const customerAuth = await customerAuthHeader();
+    const created = await Product.create({ ...validProductPayload(), slug: 'guard-222222' });
+
+    const post = await request(app)
+      .post('/api/products')
+      .set('Authorization', customerAuth)
+      .send(validProductPayload());
+    const del = await request(app)
+      .delete(`/api/products/${created.slug}`)
+      .set('Authorization', customerAuth);
+
+    expect([post.status, del.status]).toEqual([403, 403]);
+  });
+
+  test('endpoint baca tetap terbuka tanpa token', async () => {
+    const created = await Product.create({ ...validProductPayload(), slug: 'public-111111' });
+
+    const list = await request(app).get('/api/products');
+    const detail = await request(app).get(`/api/products/${created.slug}`);
+    const meta = await request(app).get('/api/meta');
+
+    expect([list.status, detail.status, meta.status]).toEqual([200, 200, 200]);
+  });
+});
+
+describe('GET /api/health', () => {
+  test('returns ok without touching the database', async () => {
+    const res = await request(app).get('/api/health');
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ status: 'ok' });
   });
 });
 

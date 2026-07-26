@@ -4,7 +4,13 @@ const path = require('path');
 const mongoose = require('mongoose');
 const { connectDB } = require('./db');
 const Product = require('./models/Product');
+const User = require('./models/User');
 const { generateSlug, slugify } = require('./utils/slug');
+
+// Tanpa akun admin, tidak ada satu pun cara membuka /admin setelah deploy.
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@919nineteen.test';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin12345';
+const ADMIN_NAME = process.env.ADMIN_NAME || 'Admin 919';
 
 const SIZES = ['39', '40', '41', '42', '43', '44'];
 
@@ -78,11 +84,27 @@ async function seedDatabase() {
   return created;
 }
 
+// Idempoten: password akun admin selalu diselaraskan ulang dengan
+// ADMIN_PASSWORD, jadi menjalankan seed dua kali tidak menghasilkan akun ganda
+// dan tidak meninggalkan password lama.
+async function seedAdminUser() {
+  const email = ADMIN_EMAIL.toLowerCase().trim();
+  const passwordHash = await User.hashPassword(ADMIN_PASSWORD);
+
+  return User.findOneAndUpdate(
+    { email },
+    { name: ADMIN_NAME, email, passwordHash, role: 'admin' },
+    { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
+  );
+}
+
 if (require.main === module) {
   connectDB()
     .then(() => seedDatabase())
-    .then((created) => {
+    .then(async (created) => {
+      const admin = await seedAdminUser();
       console.log(`Seed selesai: ${created.length} produk ditambahkan.`);
+      console.log(`Akun admin siap: ${admin.email}`);
       return mongoose.disconnect();
     })
     .catch((err) => {
@@ -91,4 +113,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { seedDatabase };
+module.exports = { seedDatabase, seedAdminUser, ADMIN_EMAIL, ADMIN_PASSWORD };

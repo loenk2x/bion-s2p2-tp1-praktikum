@@ -3,6 +3,11 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import { initAnalytics } from './analytics';
+
+// Dipanggil di sini, bukan di App.js, supaya tes yang me-render <App /> tidak
+// ikut menginisialisasi Google Analytics maupun LogRocket.
+initAnalytics();
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

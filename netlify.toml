@@ -1,0 +1,22 @@
+# Konfigurasi deploy Netlify untuk frontend.
+# Repo ini adalah monorepo (backend/ dan frontend/ dalam satu repo),
+# jadi Netlify perlu diarahkan ke folder frontend sebagai base build.
+[build]
+  base = "frontend"
+  command = "npm run build"
+  # Path ini relatif terhadap base ("frontend"), bukan relatif terhadap root repo.
+  # Karena base sudah "frontend", publish cukup "build" (bukan "frontend/build").
+  publish = "build"
+
+# Aplikasi ini adalah single-page app (React Router) yang routing-nya
+# ditangani di sisi client. Tanpa rule ini, membuka link langsung seperti
+# /produk/haze-aegis-a1b2c3 (atau me-refresh halaman saat berada di path itu)
+# akan menghasilkan 404, karena Netlify mencari file fisik di path tersebut
+# dan tidak menemukannya. Navigasi dari dalam aplikasi (klik link antar
+# halaman) tetap berjalan normal karena itu ditangani oleh JavaScript di
+# browser, bukan oleh server Netlify — makanya masalah ini baru kelihatan
+# lewat direct link atau refresh.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

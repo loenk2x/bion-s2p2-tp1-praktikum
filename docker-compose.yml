@@ -11,6 +11,11 @@ services:
     environment:
       MONGO_URI: mongodb://mongo:27017/nineteen_shop
       PORT: 5000
+      JWT_SECRET: dev-secret-919-nineteen
+      CORS_ORIGINS: ""
+      ADMIN_NAME: Admin 919
+      ADMIN_EMAIL: admin@919nineteen.test
+      ADMIN_PASSWORD: admin12345
     ports:
       - "5000:5000"
     depends_on:
